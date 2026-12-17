@@ -1,0 +1,414 @@
+{
+  "humanoids": [
+    {
+      "file": "att-surgery.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "att-gyne.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "att-peds.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "att-internal.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "doc.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "leader.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "classmate-0.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "classmate-1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "classmate-2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-m-down.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-m-left.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-m-right.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-m-up.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-f-down.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-f-left.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-f-right.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "i-f-up.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/cirugia/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/ginecologia/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/pediatria/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "staff/medicina_interna/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    }
+  ],
+  "creatures": [
+    {
+      "file": "creature-0.png",
+      "maxWidth": 64,
+      "maxHeight": 56,
+      "maxColors": 32
+    },
+    {
+      "file": "creature-1.png",
+      "maxWidth": 64,
+      "maxHeight": 56,
+      "maxColors": 32
+    },
+    {
+      "file": "creature-2.png",
+      "maxWidth": 64,
+      "maxHeight": 56,
+      "maxColors": 32
+    }
+  ]
+}
