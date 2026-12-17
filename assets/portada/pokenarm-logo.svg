@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 254 72" width="762" height="216">
+<defs>
+<path id="P" fill-rule="evenodd" d="M1 39 0 3Q10 0 19 1Q31 2 32 13Q33 24 18 26L12 26 13 39ZM11 10 11 18 18 18Q23 18 23 14Q23 9 17 9Z"/>
+<path id="O" fill-rule="evenodd" d="M16 3Q32 2 34 20Q36 39 19 42Q3 43 1 24Q-1 6 16 3ZM16 13Q10 14 11 23Q12 33 19 32Q25 31 24 22Q23 12 16 13Z"/>
+<path id="K" d="M1 40 0 2 11 1 12 16 23 0 35 4 21 21 37 36 27 43 13 28 14 40Z"/>
+<path id="E" d="M1 40 0 3 29 1 31 11 12 12 12 17 26 16 27 25 13 26 13 31 32 29 33 39Z"/>
+<path id="N" d="M1 40 0 3 11 1 25 22 24 2 35 1 37 39 26 41 12 21 13 39Z"/>
+<path id="A" fill-rule="evenodd" d="M0 40 10 2 25 0 39 38 27 42 24 32 13 32 11 42ZM15 23 22 23 18 10Z"/>
+<path id="R" fill-rule="evenodd" d="M1 40 0 3Q11 0 21 2Q33 3 33 15Q33 23 25 26L37 37 27 44 14 29 13 40ZM11 11 12 20 19 19Q24 19 24 15Q24 10 18 10Z"/>
+<path id="M" d="M0 40 3 2 15 1 23 20 32 1 44 3 46 40 34 41 33 20 24 35 19 35 12 20 11 41Z"/>
+<g id="word" stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#P" transform="translate(9 22) rotate(-13 16 20)"/>
+<use xlink:href="#O" transform="translate(37 24) rotate(-8 16 20)"/>
+<use xlink:href="#K" transform="translate(66 15) rotate(-6 17 20)"/>
+<use xlink:href="#E" transform="translate(98 13) rotate(-2 16 20)"/>
+<use xlink:href="#N" transform="translate(126 14) rotate(4 17 20)"/>
+<use xlink:href="#A" transform="translate(157 16) rotate(5 17 20)"/>
+<use xlink:href="#R" transform="translate(187 17) rotate(8 17 20)"/>
+<use xlink:href="#M" transform="translate(216 19) rotate(11 19 20) scale(.72 1)"/>
+</g>
+</defs>
+<use xlink:href="#word" transform="translate(1 4)" fill="#17236b" stroke="#17236b" stroke-width="9"/>
+<use xlink:href="#word" fill="#ffdc45" stroke="#17236b" stroke-width="8"/>
+<use xlink:href="#word" fill="#ffdc45" stroke="#3157cd" stroke-width="4.5"/>
+<use xlink:href="#word" fill="#ffe15a" stroke="#ffcf32" stroke-width=".7"/>
+</svg>

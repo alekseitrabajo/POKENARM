@@ -93,3 +93,10 @@ Prueba de navegador: desafío, lanzamiento, respuesta errónea, avance de tres f
 - Los 108 fotogramas direccionales están disponibles en dist/art/mips/. El protagonista camina con pasos y conserva el color de academia al elegirla.
 - La introducción, enseñanza, campus y gimnasio usan los nuevos sprites.
 - Caché PWA v11 y pruebas de recursos actualizadas.
+
+## Portada y campus v12
+- Portada con rotulación propia amarilla y azul, dragón reducido y bordes naranjas.
+- Campus sustituido por la ilustración proporcionada. Los caminos y accesos se ajustaron a los cinco edificios.
+- Las partidas anteriores conservan su perfil y se reubican en el nuevo campus.
+- Enseñanza y el gimnasio de Ginecología conservan sus funciones. Los otros tres servicios muestran su estado pendiente.
+- Caché PWA v12. Pruebas de rutas, introducción, combate y sprites correctas.

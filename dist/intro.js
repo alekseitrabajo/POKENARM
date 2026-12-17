@@ -2,14 +2,18 @@
 const $=s=>document.querySelector(s),C=$('#game'),g=C.getContext('2d'),D=$('#dialog'),M=$('#menu'),START=$('#start');
 const art=window.PokenArt,academies=window.PokenAcademies,cases=window.PokenLessonCases;
 const KEY='pokenarm.intro.v1',PROGRESS='pokenarm-progress-v1';
-const doors={gym:{x:34,y:15},teaching:{x:10,y:13}};
-const areas=[[295,420,415,585],[630,165,725,735],[270,510,1390,580],[1050,465,1180,560],[225,565,350,745],[300,695,650,745],[630,565,820,735],[545,710,650,970],[850,710,950,970],[545,900,950,980]];
+const doors={gym:{x:36,y:12},teaching:{x:23,y:14},surgery:{x:11,y:26},pediatrics:{x:12,y:12},internal:{x:36,y:26}};
+const spawn={x:24,y:27};
+// Caminos del campus, expresados en celdas de 32 píxeles del mapa original.
+const areas=[[12,12,12,15],[36,12,37,15],[5,15,20,16],[20,15,27,15],[27,15,44,16],
+ [20,15,20,21],[27,15,27,21],[20,21,28,21],[23,14,24,15],[23,21,24,30],
+ [10,28,36,28],[11,26,11,28],[36,26,36,28]];
 const staff=window.PokenStaff,teachers=staff.attending.slice(0,3).map(a=>a.name);
 function currentAttending(){return staff.attending[profile.spec]||{name:'Adscripto de '+(academies[profile.spec]?.name||'la especialidad'),sprite:'i-m-down'};}
-let s=0,profile={gender:'Hombre',name:'',spec:null},pos={x:21,y:20},dir='down',saved=null,lesson=null,tubes=0;
+let s=0,profile={gender:'Hombre',name:'',spec:null},pos={...spawn},dir='down',saved=null,lesson=null,tubes=0;
 let typing=false,timer,full='',pendingSpec=null,confirmStep=0,extra=0,walkFrom=null,walkTime=0,walkStep=0,lessonTime=0,exitTimer;
 try{saved=JSON.parse(localStorage.getItem(KEY));}catch{}
-if(saved?.s===10&&saved.mapVersion!==2){saved.pos={x:21,y:20};saved.mapVersion=2;}
+if(saved&&saved.mapVersion!==3){saved.pos={...spawn};saved.mapVersion=3;}
 const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
 function txt(t,x,y,size,c,align='left',stroke){
  g.font='bold '+size+'px monospace';g.textAlign=align;
@@ -22,13 +26,10 @@ function intern(x,y,h,gender=profile.gender,coat=null,face='down'){
 }
 function title(){
  if(!art.background(g,'title',360,240))R(0,0,360,240,'#173849');
- g.save();g.translate(12,0);g.rotate(-.035);
- g.textAlign='left';g.font='1000 39px system-ui,sans-serif';g.lineJoin='round';
- g.lineWidth=7;g.strokeStyle='#152252';g.strokeText('POKENARM',0,91);
- g.lineWidth=3;g.strokeStyle='#315dba';g.strokeText('POKENARM',0,91);
- g.fillStyle='#ffe65c';g.fillText('POKENARM',0,91);g.restore();
- txt('Edición 2027',95,119,14,'#fff4de','center','#17283b');
- txt('Camino a la residencia',95,136,8,'#fff4de','center','#17283b');
+ R(0,2,360,2,'#ff6714');R(0,235,360,2,'#ff6714');
+ if(!art.fit(g,'pokenarm-logo',113,108,220,64))txt('POKENARM',12,88,30,'#ffe15a','left','#243eab');
+ txt('Edición 2027',109,128,14,'#fff4de','center','#17283b');
+ txt('Camino a la residencia',109,143,8,'#fff4de','center','#17283b');
 }
 function backdrop(){if(!art.background(g,'campus',360,240))R(0,0,360,240,'#a8ca83');R(0,0,360,240,'#19283d77');}
 function draw(){
@@ -45,17 +46,16 @@ function draw(){
 }
 function walkable(x,y){
  if(x<0||y<0||x>=48||y>=32)return false;
- const X=(x+.5)*32,Y=(y+.5)*32;
- return areas.some(([l,t,r,b])=>X>=l&&X<=r&&Y>=t&&Y<=b);
+ return areas.some(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b);
 }
 function at(p,d){return p.x===d.x&&p.y===d.y;}
 function world(){
  const q=walkFrom?Math.min(1,(performance.now()-walkTime)/145):1;
  const px=walkFrom?walkFrom.x+(pos.x-walkFrom.x)*q:pos.x,py=walkFrom?walkFrom.y+(pos.y-walkFrom.y)*q:pos.y;
- const x=px*16+8,y=py*16+14,z=1.5,cx=Math.max(0,Math.min(256,x-256)),cy=Math.max(0,Math.min(512-512/z,y-256/z));
+ const x=px*16+8,y=py*16+14,z=1.15,cx=Math.max(0,Math.min(768-768/z,x-384/z)),cy=Math.max(0,Math.min(512-512/z,y-256/z));
  g.save();g.scale(z,z);g.translate(-Math.round(cx),-Math.round(cy));art.background(g,'campus',768,512);
  g.translate(0,q<1&&walkStep%2?-2:0);
- art.mip(g,'mip_4_'+(profile.gender==='Mujer'?'femenino':'masculino'),dir,q<1?[1,2,3,2][walkStep%4]:2,x,y,34,50,color());g.restore();
+ art.mip(g,'mip_4_'+(profile.gender==='Mujer'?'femenino':'masculino'),dir,q<1?[1,2,3,2][walkStep%4]:2,x,y,24,35,color());g.restore();
  R(5,478,758,29,'#182a3de8');txt((profile.gender==='Mujer'?'Dra. ':'Dr. ')+profile.name+' · Campus'+(tubes?' · Tubos × '+tubes:''),14,497,13,'#fff1d8');
 }
 function move(d){
@@ -64,7 +64,7 @@ function move(d){
  if(!walkable(x,y)){draw();return;}
  walkFrom={...pos};walkTime=performance.now();walkStep++;pos={x,y};
  stopType();D.hidden=true;hideMenu();draw();
- if(at(pos,doors.gym)||at(pos,doors.teaching))interact();
+ if(Object.values(doors).some(d=>at(pos,d)))interact();
 }
 function stopType(){clearInterval(timer);typing=false;}
 function dialog(t){
@@ -87,11 +87,11 @@ function panel(meta,title,text,actions,source=null){
  if(source){const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener';link.textContent=source.source;src.append(link);}
 }
 function store(){
- const data={s,profile:{...profile},pos:{...pos},dir,mapVersion:2,lesson,tubes};
+ const data={s,profile:{...profile},pos:{...pos},dir,mapVersion:3,lesson,tubes};
  try{localStorage.setItem(KEY,JSON.stringify(data));saved=data;return true;}catch{return false;}
 }
 function newGame(){
- profile={gender:'Hombre',name:'',spec:null};pos={x:21,y:20};dir='down';lesson=null;tubes=0;extra=0;pendingSpec=null;scene(1);
+ profile={gender:'Hombre',name:'',spec:null};pos={...spawn};dir='down';lesson=null;tubes=0;extra=0;pendingSpec=null;scene(1);
 }
 function resume(){
  if(!saved){newGame();return;}
@@ -158,7 +158,11 @@ function interact(){
  if(near(doors.gym)){
   dialog('Servicio de ginecología y obstetricia. La Dra. MAG te espera.');
   menu([{label:'Retar a la ginecóloga',fn:()=>{store();location.href='./gimnasio.html';}},{label:'Volver',fn:()=>{hideMenu();D.hidden=true;}}]);
- }else{hideMenu();dialog('El centro de enseñanza está al oeste y ginecología en el edificio rosa.');}
+ }else if(near(doors.surgery)||near(doors.pediatrics)||near(doors.internal)){
+  const name=near(doors.surgery)?'Cirugía':near(doors.pediatrics)?'Pediatría':'Medicina Interna';
+  dialog('Academia de '+name+'. Este servicio aún no está habilitado.');
+  menu([{label:'Volver al campus',fn:()=>{hideMenu();D.hidden=true;}}]);
+ }else{hideMenu();dialog('El centro de enseñanza está en el centro y ginecología en el edificio rosa.');}
 }
 function drawLesson(){
  if(s===12){
@@ -228,7 +232,7 @@ function renderLesson(){
    [['Salir con el adscrito',()=>{if(lost&&!lesson.rewarded){tubes+=3;lesson.rewarded=true;}lessonChange('escort');setTimeout(finishEscort,850);}]]);
  }else if(p==='escort')panel('Centro de enseñanza','De camino al campus','Sales del centro de enseñanza con el adscrito.',[['Continuar al campus',finishEscort]]);
 }
-function finishEscort(){if(s!==12||lesson?.phase!=='escort')return;pos={x:10,y:14};dir='down';lesson=null;scene(10);}
+function finishEscort(){if(s!==12||lesson?.phase!=='escort')return;pos={x:24,y:15};dir='down';lesson=null;scene(10);}
 function shuffled(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function setLessonChoices(){lesson.choices=shuffled([0,1,2,3]);}
 function beginBattle(){
@@ -247,7 +251,7 @@ function continueLesson(){
 function restart(){
  window.PokenConfirm({title:'Reiniciar partida',text:'Se borrarán el personaje, las insignias, la experiencia y los objetos guardados en este dispositivo.',onConfirm:()=>{
   try{localStorage.removeItem(KEY);localStorage.removeItem(PROGRESS);}catch{}
-  saved=null;profile={gender:'Hombre',name:'',spec:null};pos={x:21,y:20};dir='down';lesson=null;tubes=0;extra=0;walkFrom=null;scene(0);
+  saved=null;profile={gender:'Hombre',name:'',spec:null};pos={...spawn};dir='down';lesson=null;tubes=0;extra=0;walkFrom=null;scene(0);
  }});
 }
 START.onclick=()=>{};D.onclick=advance;$('#action').onclick=advance;

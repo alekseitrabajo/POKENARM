@@ -39,8 +39,11 @@ function route(start,end){
  const x=p.x+dx,y=p.y+dy;if(run('walkable('+x+','+y+')'))q.push([{x,y},[...path,d]]);
  }}throw Error('No walkable route');
 }
-assert.ok(route({x:21,y:20},{x:10,y:13}).length);
-for(const d of route({x:10,y:14},{x:34,y:15}))run('move('+JSON.stringify(d)+')');
+for(const door of Object.values(JSON.parse(run('JSON.stringify(doors)')))){
+ assert.ok(route({x:24,y:27},door).length,'Acceso al edificio '+JSON.stringify(door));
+}
+assert.equal(run('walkable(23,18)'),false,'La fuente debe bloquear el paso');
+for(const d of route({x:24,y:15},{x:36,y:12}))run('move('+JSON.stringify(d)+')');
 el('#menu').children[0].click();assert.equal(location.href,'./gimnasio.html');
 run('restart()');assert.ok(confirmation);assert.ok(storage.has('pokenarm.intro.v1'));confirmation.onConfirm();
 assert.equal(run('s'),0);assert.equal(storage.has('pokenarm.intro.v1'),false);

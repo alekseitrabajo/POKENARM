@@ -1,11 +1,11 @@
 /* Local pixel art assets. All images are shipped with the game for offline use. */
 window.PokenArt=(()=>{
- const names=['campus','arena','doc','leader','att-gyne','att-peds','att-internal','creature-0','creature-1','creature-2','title','classroom',...['att-surgery','classmate-0','classmate-1','classmate-2'],...['m','f'].flatMap(s=>['down','left','right','up'].map(d=>'i-'+s+'-'+d))];
+ const names=['campus','arena','doc','leader','att-gyne','att-peds','att-internal','creature-0','creature-1','creature-2','title','pokenarm-logo','classroom',...['att-surgery','classmate-0','classmate-1','classmate-2'],...['m','f'].flatMap(s=>['down','left','right','up'].map(d=>'i-'+s+'-'+d))];
  const mipIds=['doc_medrano',...[1,2,3,4].flatMap(n=>['masculino','femenino'].map(s=>'mip_'+n+'_'+s))];
  names.push(...mipIds.flatMap(id=>['frente','espalda','izquierda','derecha'].map(d=>'mips/'+id+'/'+d+'_2')));
  const images={}, tinted=new Map();
  const ready=Promise.all(names.map(name=>new Promise(resolve=>{
-   const im=new Image();images[name]=im;im.onload=()=>resolve();im.onerror=()=>resolve();im.src='./art/'+name+'.png';
+   const im=new Image();images[name]=im;im.onload=()=>resolve();im.onerror=()=>resolve();im.src='./art/'+name+(name==='campus'?'.webp':name==='pokenarm-logo'?'.svg':'.png');
  })));
  function get(name,color){
    const im=images[name];if(!im||!im.complete||!im.naturalWidth)return null;
