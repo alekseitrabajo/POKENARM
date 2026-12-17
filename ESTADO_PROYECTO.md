@@ -86,3 +86,10 @@ Prueba de navegador: desafío, lanzamiento, respuesta errónea, avance de tres f
 - Pendiente: validar visualmente en Android y ampliar los casos clínicos de las academias.
 
 - Repositorio del proyecto https://github.com/alekseitrabajo/POKENARM. La versión jugable está publicada en Sites.
+
+## Integración de Doc y MIP v11
+- Doc Medrano usa lentes y bata dorada de subespecialista.
+- Tres compañeros y el protagonista tienen variantes masculina y femenina.
+- Los 108 fotogramas direccionales están disponibles en dist/art/mips/. El protagonista camina con pasos y conserva el color de academia al elegirla.
+- La introducción, enseñanza, campus y gimnasio usan los nuevos sprites.
+- Caché PWA v11 y pruebas de recursos actualizadas.

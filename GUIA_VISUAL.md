@@ -22,3 +22,7 @@ Agregar cada sprite activo a sprite-manifest.json y ejecutar node tests/sprites.
 ## Animaciones de adscritos
 
 Los fotogramas activos están en dist/art/staff/. Cada personaje tiene frente, espalda, izquierda y derecha, con dos pasos y reposo. Las hojas de referencia están en assets/adscritos/. Medicina Interna es una adscrita con mechón blanco, lentes y ojeras.
+
+## Doc Medrano y MIP
+
+Doc Medrano usa lentes, barba de candado y bata de subespecialista con bordados dorados. Los MIP tienen bata y ropa blanca antes de elegir academia. Los MIP 1 a 3 representan compañeros y el MIP 4 es el protagonista. Cada uno tiene variantes masculina y femenina en dist/art/mips/. Las hojas nativas están en assets/mips/.

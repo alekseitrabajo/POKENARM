@@ -389,6 +389,654 @@
       "width": 34,
       "height": 50,
       "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/doc_medrano/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_masculino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_1_femenino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_masculino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_2_femenino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_masculino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_3_femenino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_masculino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/derecha_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/derecha_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/derecha_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/espalda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/espalda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/espalda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/frente_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/frente_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/frente_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/izquierda_1.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/izquierda_2.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
+    },
+    {
+      "file": "mips/mip_4_femenino/izquierda_3.png",
+      "width": 34,
+      "height": 50,
+      "maxColors": 24
     }
   ],
   "creatures": [

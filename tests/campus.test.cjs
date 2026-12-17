@@ -8,8 +8,8 @@ class Element{
 const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
 const document={body:new Element(),querySelector:id=>id==='#gameConfirm'?null:el(id),getElementById:el,querySelectorAll:()=>[],createElement:()=>new Element(),addEventListener(){}};
 const storage=new Map(),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
-let timers=[],confirmation;
-const window={PokenArt:{fit:()=>true,staff:()=>true,background:()=>true,ready:{then(){}}},PokenConfirm:o=>{confirmation=o;}};
+let timers=[],confirmation,mipCalls=[];
+const window={PokenArt:{fit:()=>true,staff:()=>true,mip:(...a)=>{mipCalls.push(a);return true;},background:()=>true,ready:{then(){}}},PokenConfirm:o=>{confirmation=o;}};
 const location={search:'',protocol:'http:',href:''};
 const ctx=vm.createContext({window,document,localStorage,location,URLSearchParams,navigator:{},performance:{now:()=>1000},requestAnimationFrame(){},setInterval:()=>1,clearInterval(){},setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout(){},console});
 const run=s=>vm.runInContext(s,ctx);
@@ -24,6 +24,10 @@ el('#storyActions').children[0].click();
 for(let i=0;i<3;i++){el('#storyActions').children[0].click();timers.pop()();}
 assert.equal(run('lesson.phase'),'alone');el('#storyActions').children[0].click();el('#storyActions').children[0].click();
 assert.equal(run('s'),12);
+assert.ok(mipCalls.some(a=>a[1]==='mip_4_femenino'));
+assert.ok(mipCalls.some(a=>a[1]==='mip_1_femenino'));
+assert.ok(mipCalls.some(a=>a[1]==='mip_2_masculino'));
+assert.ok(mipCalls.some(a=>a[1]==='mip_3_femenino'));
 for(let i=0;i<3;i++){run('answerLesson((cases[lesson.order[lesson.turn]].correct+1)%4);continueLesson()');}
 assert.equal(run('lesson.phase'),'result');el('#storyActions').children[0].click();timers.pop()();
 assert.equal(run('s'),10);assert.equal(run('tubes'),3);

@@ -18,7 +18,7 @@ function txt(t,x,y,size,c,align='left',stroke){
 }
 function color(){return academies[profile.spec]?.color||null;}
 function intern(x,y,h,gender=profile.gender,coat=null,face='down'){
- art.fit(g,'i-'+(gender==='Mujer'?'f':'m')+'-'+face,x,y,h*.7,h,coat);
+ art.mip(g,'mip_4_'+(gender==='Mujer'?'femenino':'masculino'),face,2,x,y,h*.7,h,coat);
 }
 function title(){
  if(!art.background(g,'title',360,240))R(0,0,360,240,'#173849');
@@ -38,7 +38,7 @@ function draw(){
  if(s===0){title();return;}
  if(s===11||s===12){drawLesson();return;}
  backdrop();
- if(s===4){art.fit(g,staff.professor.sprite,103,174,65,116);const q=Math.min(1,(performance.now()-lessonTime)/850);intern(155+83*q,172-50*Math.sin(q*Math.PI),76,'Hombre');}
+ if(s===4){art.mip(g,'doc_medrano','right',2,103,174,65,116);const q=Math.min(1,(performance.now()-lessonTime)/850);intern(155+83*q,172-50*Math.sin(q*Math.PI),76,'Hombre');}
  else if(s===5||s===6||s===7)intern(145,170,115);
  else if(s===8)intern(180,170,120,profile.gender,color());
  else art.fit(g,'doc',180,170,90,125);
@@ -55,7 +55,7 @@ function world(){
  const x=px*16+8,y=py*16+14,z=1.5,cx=Math.max(0,Math.min(256,x-256)),cy=Math.max(0,Math.min(512-512/z,y-256/z));
  g.save();g.scale(z,z);g.translate(-Math.round(cx),-Math.round(cy));art.background(g,'campus',768,512);
  g.translate(0,q<1&&walkStep%2?-2:0);
- art.fit(g,'i-'+(profile.gender==='Mujer'?'f':'m')+'-'+dir,x,y,34,50,color());g.restore();
+ art.mip(g,'mip_4_'+(profile.gender==='Mujer'?'femenino':'masculino'),dir,q<1?[1,2,3,2][walkStep%4]:2,x,y,34,50,color());g.restore();
  R(5,478,758,29,'#182a3de8');txt((profile.gender==='Mujer'?'Dra. ':'Dr. ')+profile.name+' · Campus'+(tubes?' · Tubos × '+tubes:''),14,497,13,'#fff1d8');
 }
 function move(d){
@@ -173,7 +173,9 @@ function drawLesson(){
  for(let n=0;n<3;n++){
    if(n<index)continue;
    const leaving=phase==='exit'&&n===index, q=leaving?elapsed:0;
-   art.fit(g,'classmate-'+n,(48+n*60)*(1-q)+180*q,193-84*q,35,57,leaving?academies[n].color:null);
+   const sexes=profile.gender==='Mujer'?['femenino','masculino','femenino']:['masculino','femenino','masculino'];
+   const step=leaving&&q<1?[1,2,3,2][Math.floor(performance.now()/140)%4]:2;
+   art.mip(g,'mip_'+(n+1)+'_'+sexes[n],leaving?'up':'down',step,(48+n*60)*(1-q)+180*q,193-84*q,35,57,leaving?academies[n].color:null);
  }
  intern(265,193,60,profile.gender,['late','escort'].includes(phase)&&elapsed>.5?color():null);
  if(phase==='assign'||phase==='arrive'||phase==='exit'){
