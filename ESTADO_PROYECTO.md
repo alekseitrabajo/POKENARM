@@ -106,3 +106,9 @@ Prueba de navegador: desafío, lanzamiento, respuesta errónea, avance de tres f
 - Cada variante tiene cuatro direcciones y tres fotogramas, organizados en cuatro hojas PNG. El juego carga el sprite de bata correspondiente a la academia.
 - La vista general está en assets/mips_especialidades/vista_general.png. Se conserva la ropa blanca visible y la identidad de cada MIP.
 - Se verificaron paleta, transparencia, dimensiones, rutas de carga, caché y pruebas de juego.
+
+## Corrección de batas y enseñanza v15
+- Se redibujaron las batas de las cuatro troncales con tela continua, solapas y bolsillos. Se conservaron las manos, el rostro y la ropa interior blanca visible.
+- En enseñanza, los tres compañeros reciben las otras especialidades troncales cuando el protagonista elige una de ellas.
+- Se separaron las posiciones del adscrito y del protagonista para evitar superposiciones.
+- Se comprobó visualmente la selección de Ginecología en el navegador y se ejecutaron las pruebas automatizadas.

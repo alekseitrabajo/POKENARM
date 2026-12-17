@@ -2,6 +2,7 @@
 window.PokenArt=(()=>{
  const names=['campus','arena','doc','leader','att-gyne','att-peds','att-internal','creature-0','creature-1','creature-2','title','pokenarm-logo','classroom',...['att-surgery','classmate-0','classmate-1','classmate-2'],...['m','f'].flatMap(s=>['down','left','right','up'].map(d=>'i-'+s+'-'+d))];
  const mipIds=['doc_medrano',...[1,2,3,4].flatMap(n=>['masculino','femenino'].map(s=>'mip_'+n+'_'+s))];
+ names.push(...['cirugia','ginecologia','pediatria','medicina_interna'].map(s=>'mips-especialidad/'+s));
  names.push(...mipIds.flatMap(id=>['frente','espalda','izquierda','derecha'].map(d=>'mips/'+id+'/'+d+'_2')));
  const images={}, tinted=new Map();
  const specialtyByColor={'#d52d35':'cirugia','#ed78ab':'ginecologia','#287bdc':'pediatria','#279950':'medicina_interna'};

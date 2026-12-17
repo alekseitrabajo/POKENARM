@@ -16,41 +16,80 @@ SPECIALTIES = {
 IDS = [f"mip_{n}_{sex}" for n in range(1, 5) for sex in ("masculino", "femenino")]
 DIRECTIONS = ("frente", "espalda", "izquierda", "derecha")
 
-def coat_pixel(x, y, rgba, direction):
-    r, g, b, a = rgba
-    if not a or not 29 <= y <= 40:
-        return False
-    # Conserva la camisa blanca visible entre las solapas.
-    if direction == "frente" and 15 <= x <= 18:
-        return False
-    return min(r, g, b) >= 135 and max(r, g, b) - min(r, g, b) <= 40
-
 def recolor(image, color, direction):
+    """Dibuja una bata de píxeles continuos, con solapas, bolsillos y sombras."""
+    source = image.convert("RGBA")
+    result = source.copy()
     target = tuple(bytes.fromhex(color[1:]))
-    result = image.convert("RGBA")
-    pixels = result.load()
-    for y in range(result.height):
-        for x in range(result.width):
-            rgba = pixels[x, y]
-            if coat_pixel(x, y, rgba, direction):
-                light = sum(rgba[:3]) / 3
-                shade = max(.60, min(1.13, .60 + (light - 135) / 120 * .53))
-                pixels[x, y] = (*[min(255, round(c * shade)) for c in target], 255)
-    # Reduce los tonos menos frecuentes entre colores cercanos para respetar
-    # la paleta de 24 colores del juego.
+    def shade(factor, white=0):
+        return tuple(min(255, round(c * factor * (1-white) + 255*white)) for c in target) + (255,)
+    dark, shadow, base, light = shade(.48), shade(.70), shade(.94), shade(1, .25)
+    white, linen = (246, 239, 228, 255), (193, 187, 178, 255)
+    layer = Image.new("RGBA", source.size)
+    pen = ImageDraw.Draw(layer)
+    if direction in ("frente", "espalda"):
+        pen.polygon([(13,29),(20,29),(23,31),(26,35),(23,36),(22,39),(23,41),
+                     (19,41),(17,39),(15,41),(10,41),(11,36),(8,35),(10,31)], fill=base)
+        pen.polygon([(10,32),(12,31),(12,36),(11,39),(14,40),(15,41),(10,41),(11,36),(8,35)], fill=shadow)
+        pen.polygon([(22,31),(24,33),(26,35),(23,36),(22,39),(23,41),(20,41),(21,38)], fill=shadow)
+        pen.line([(11,32),(12,31),(14,30)], fill=light)
+        pen.line([(20,30),(22,31),(24,33)], fill=light)
+        if direction == "frente":
+            pen.polygon([(15,29),(18,29),(19,31),(18,37),(16,39),(14,32)], fill=linen)
+            pen.polygon([(15,30),(18,30),(17,36),(16,37)], fill=white)
+            pen.polygon([(13,29),(15,30),(16,34),(14,33),(13,32),(14,31)], fill=light)
+            pen.polygon([(19,29),(21,30),(20,32),(21,33),(18,35),(19,31)], fill=light)
+            pen.line([(18,35),(18,39)], fill=dark)
+            pen.line([(11,36),(14,36)], fill=dark)
+            pen.line([(11,37),(13,37)], fill=light)
+            pen.line([(20,36),(22,36)], fill=dark)
+            pen.line([(20,37),(22,37)], fill=light)
+            pen.point((19,35), fill=white)
+            pen.point((19,38), fill=white)
+        else:
+            pen.line([(13,31),(20,31)], fill=light)
+            pen.line([(12,35),(21,35)], fill=shadow)
+            pen.line([(16,37),(16,39)], fill=shadow)
+    else:
+        pen.polygon([(14,29),(19,29),(21,31),(22,35),(21,39),(22,41),(12,41),(12,37),(13,33)], fill=base)
+        pen.polygon([(19,30),(21,32),(22,35),(20,38),(22,41),(18,41),(19,37)], fill=shadow)
+        pen.line([(14,31),(16,30),(19,31)], fill=light)
+        pen.polygon([(13,31),(15,30),(15,33),(14,35),(13,34)], fill=light)
+        pen.line([(13,37),(16,37)], fill=dark)
+        pen.line([(13,38),(15,38)], fill=light)
+        if direction == "derecha":
+            layer = layer.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    lp, sp, rp = layer.load(), source.load(), result.load()
+    for y in range(source.height):
+        for x in range(source.width):
+            if not lp[x,y][3] or not sp[x,y][3]:
+                continue
+            r,g,b,a = sp[x,y]
+            # Conserva las manos y el contorno exterior del sprite original.
+            skin = r-g > 24 and r-b > 34
+            # Las manos y el cuello conservan su color. El torso recibe
+            # píxeles sólidos de tela, incluidos sus tonos oscuros.
+            if skin and (y <= 31 or
+                         (direction in ("frente", "espalda") and (x <= 10 or x >= 23) and y <= 38) or
+                         (direction == "izquierda" and 16 <= x <= 21 and 33 <= y <= 38) or
+                         (direction == "derecha" and 12 <= x <= 17 and 33 <= y <= 38)):
+                continue
+            if any(not sp[nx,ny][3] for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1))
+                   if 0 <= nx < source.width and 0 <= ny < source.height):
+                continue
+            rp[x,y] = lp[x,y]
     counts = Counter(result.getdata())
+    protected = {dark, shadow, base, light, white, linen}
     while len(counts) > 24:
-        opaque = [p for p in counts if p[3]]
-        a, b = min(((a, b) for a in opaque for b in opaque if a != b),
-                   key=lambda pair: min(counts[pair[0]], counts[pair[1]]) *
-                   sum((pair[0][i] - pair[1][i]) ** 2 for i in range(3)))
-        if counts[a] > counts[b]:
-            a, b = b, a
+        opaque = [p for p in counts if p[3] and p not in protected]
+        choices = [(a,b) for a in opaque for b in counts if b[3] and a != b]
+        a,b = min(choices, key=lambda pair: counts[pair[0]] *
+                  sum((pair[0][i]-pair[1][i])**2 for i in range(3)))
         pixels = result.load()
         for y in range(result.height):
             for x in range(result.width):
-                if pixels[x, y] == a:
-                    pixels[x, y] = b
+                if pixels[x,y] == a:
+                    pixels[x,y] = b
         counts[b] += counts.pop(a)
     return result
 

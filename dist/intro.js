@@ -8,7 +8,11 @@ const spawn={x:24,y:27};
 const areas=[[12,12,12,15],[36,12,37,15],[5,15,20,16],[20,15,27,15],[27,15,44,16],
  [20,15,20,21],[27,15,27,21],[20,21,28,21],[23,14,24,15],[23,21,24,30],
  [10,28,36,28],[11,26,11,28],[36,26,36,28]];
-const staff=window.PokenStaff,teachers=staff.attending.slice(0,3).map(a=>a.name);
+const staff=window.PokenStaff;
+function teachingSpecs(){
+ return [0,1,2,3].filter(i=>i!==profile.spec).slice(0,3);
+}
+function teacherAt(n){return staff.attending[teachingSpecs()[n]];}
 function currentAttending(){return staff.attending[profile.spec]||{name:'Adscripto de '+(academies[profile.spec]?.name||'la especialidad'),sprite:'i-m-down'};}
 let s=0,profile={gender:'Hombre',name:'',spec:null},pos={...spawn},dir='down',saved=null,lesson=null,tubes=0;
 let typing=false,timer,full='',pendingSpec=null,confirmStep=0,extra=0,walkFrom=null,walkTime=0,walkStep=0,lessonTime=0,exitTimer;
@@ -179,9 +183,8 @@ function drawLesson(){
    const leaving=phase==='exit'&&n===index, q=leaving?elapsed:0;
    const sexes=profile.gender==='Mujer'?['femenino','masculino','femenino']:['masculino','femenino','masculino'];
    const step=leaving&&q<1?[1,2,3,2][Math.floor(performance.now()/140)%4]:2;
-   art.mip(g,'mip_'+(n+1)+'_'+sexes[n],leaving?'up':'down',step,(48+n*60)*(1-q)+180*q,193-84*q,35,57,leaving?academies[n].color:null);
+   art.mip(g,'mip_'+(n+1)+'_'+sexes[n],leaving?'up':'down',step,(48+n*60)*(1-q)+180*q,193-84*q,35,57,leaving?academies[teachingSpecs()[n]].color:null);
  }
- intern(265,193,60,profile.gender,['late','escort'].includes(phase)&&elapsed>.5?color():null);
  if(phase==='assign'||phase==='arrive'||phase==='exit'){
   for(let n=index;n<3;n++){
    let x=83+n*66,y=133;
@@ -189,14 +192,15 @@ function drawLesson(){
    if(phase==='exit'&&n===index){x=x+(180-x)*elapsed;y=133-24*elapsed;}
    const leaving=phase==='exit'&&n===index, moving=(phase==='arrive'||leaving)&&elapsed<1;
    const step=[1,2,3,2][Math.floor(performance.now()/140)%4];
-   art.staff(g,staff.attending[n].sprite,leaving?'espalda':'frente',moving?step:2,x,y,35,54);
+   art.staff(g,teacherAt(n).sprite,leaving?'espalda':'frente',moving?step:2,x,y,35,54);
   }
  }
  if(phase==='late'||phase==='escort'){
   const q=phase==='late'?elapsed:1;
   const step=phase==='late'&&q<1?[1,2,3,2][Math.floor(performance.now()/140)%4]:2;
-  art.staff(g,currentAttending().sprite,'frente',step,180+(265-180)*q,106+48*q,40,65);
+  art.staff(g,currentAttending().sprite,'frente',step,180+(225-180)*q,106+22*q,40,65);
  }
+ intern(265,193,60,profile.gender,['late','escort'].includes(phase)&&elapsed>.5?color():null);
  R(6,6,112,17,'#23364c');txt('Centro de enseñanza',11,18,8,'#fff1d8');
 }
 function scheduleExit(){
@@ -210,10 +214,10 @@ function renderLesson(){
  hidePanels();D.hidden=true;
  const p=lesson.phase;
  if(p==='arrive')panel('Centro de enseñanza','Tres internos te esperan','Los tres llevan batas blancas. Los adscritos entran al salón para conocer a sus internos.',[['Acercarse a los adscritos',()=>lessonChange('assign')]]);
- else if(p==='assign')panel('Centro de enseñanza','Conoce a los adscritos','Interactúa con '+teachers[lesson.index]+' para que su interno reciba el color de su especialidad.',[
-  ['Hablar con '+teachers[lesson.index],()=>{lessonChange('exit');scheduleExit();}]
+ else if(p==='assign')panel('Centro de enseñanza','Conoce a los adscritos','Interactúa con '+teacherAt(lesson.index).name+' para que su interno reciba el color de su especialidad.',[
+  ['Hablar con '+teacherAt(lesson.index).name,()=>{lessonChange('exit');scheduleExit();}]
  ]);
- else if(p==='exit')panel('Centro de enseñanza','Especialidad asignada',teachers[lesson.index]+' entrega la bata de su especialidad y sale con su interno.',[]);
+ else if(p==='exit')panel('Centro de enseñanza','Especialidad asignada',teacherAt(lesson.index).name+' entrega la bata de su especialidad y sale con su interno.',[]);
  else if(p==='alone')panel('Centro de enseñanza','Te has quedado a solas','Los demás internos ya se fueron. Tu adscrito todavía no llega.',[['Esperar al adscrito',()=>lessonChange('late')]]);
  else if(p==='late')panel('Centro de enseñanza','Llegó tarde el adscrito',currentAttending().name+' llega con la bata de '+academies[profile.spec].name+'. Tu bata toma el mismo color. Está listo para ponerte a prueba.',[['Iniciar desafío',()=>{beginBattle();scene(12);}]] );
  else if(p==='battle'){

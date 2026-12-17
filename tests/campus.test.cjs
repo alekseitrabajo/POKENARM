@@ -8,8 +8,8 @@ class Element{
 const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
 const document={body:new Element(),querySelector:id=>id==='#gameConfirm'?null:el(id),getElementById:el,querySelectorAll:()=>[],createElement:()=>new Element(),addEventListener(){}};
 const storage=new Map(),localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
-let timers=[],confirmation,mipCalls=[];
-const window={PokenArt:{fit:()=>true,staff:()=>true,mip:(...a)=>{mipCalls.push(a);return true;},background:()=>true,ready:{then(){}}},PokenConfirm:o=>{confirmation=o;}};
+let timers=[],confirmation,mipCalls=[],staffCalls=[];
+const window={PokenArt:{fit:()=>true,staff:(...a)=>{staffCalls.push(a);return true;},mip:(...a)=>{mipCalls.push(a);return true;},background:()=>true,ready:{then(){}}},PokenConfirm:o=>{confirmation=o;}};
 const location={search:'',protocol:'http:',href:''};
 const ctx=vm.createContext({window,document,localStorage,location,URLSearchParams,navigator:{},performance:{now:()=>1000},requestAnimationFrame(){},setInterval:()=>1,clearInterval(){},setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout(){},console});
 const run=s=>vm.runInContext(s,ctx);
@@ -19,11 +19,25 @@ run("newGame();for(let i=0;i<4;i++){finishText();advance()}");assert.equal(run('
 run("profile.gender='Mujer';profile.name='Aleksei';scene(7);askAcademy(1,1)");
 for(let i=0;i<3;i++)el('#storyActions').children[0].click();
 assert.equal(run('s'),8);assert.equal(run('profile.spec'),1);
+for(let spec=0;spec<4;spec++){
+ run('profile.spec='+spec);
+ const others=JSON.parse(run('JSON.stringify(teachingSpecs())'));
+ assert.equal(others.length,3);assert.ok(!others.includes(spec));
+}
+run('profile.spec=1');
+
 run('finishText();advance();finishText();advance()');assert.equal(run('s'),11);
 el('#storyActions').children[0].click();
 for(let i=0;i<3;i++){el('#storyActions').children[0].click();timers.pop()();}
 assert.equal(run('lesson.phase'),'alone');el('#storyActions').children[0].click();el('#storyActions').children[0].click();
 assert.equal(run('s'),12);
+run("var previousLesson=lesson,previousLessonTime=lessonTime;s=11;lesson={phase:'late',index:3};lessonTime=0;drawLesson();");
+assert.ok(mipCalls.some(a=>a[1]==='mip_4_femenino'&&a[8]==='#ed78ab'),'La protagonista debe usar la bata elegida');
+const teacher=staffCalls.at(-1);
+assert.equal(teacher[1],'att-gyne');
+assert.ok(teacher[5]<=193-60,'El adscrito y la protagonista no deben superponerse');
+run('s=12;lesson=previousLesson;lessonTime=previousLessonTime');
+
 assert.ok(mipCalls.some(a=>a[1]==='mip_4_femenino'));
 assert.ok(mipCalls.some(a=>a[1]==='mip_1_femenino'));
 assert.ok(mipCalls.some(a=>a[1]==='mip_2_masculino'));
