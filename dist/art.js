@@ -4,6 +4,14 @@ window.PokenArt=(()=>{
  const mipIds=['doc_medrano',...[1,2,3,4].flatMap(n=>['masculino','femenino'].map(s=>'mip_'+n+'_'+s))];
  names.push(...mipIds.flatMap(id=>['frente','espalda','izquierda','derecha'].map(d=>'mips/'+id+'/'+d+'_2')));
  const images={}, tinted=new Map();
+ const specialtyByColor={'#d52d35':'cirugia','#ed78ab':'ginecologia','#287bdc':'pediatria','#279950':'medicina_interna'};
+ function loadSprite(path){
+   if(!images[path]){
+     const im=new Image();images[path]=im;
+     im.onload=()=>document.dispatchEvent(new Event('pokenartready'));
+     im.src='./art/'+path+'.png';
+   }
+ }
  const ready=Promise.all(names.map(name=>new Promise(resolve=>{
    const im=new Image();images[name]=im;im.onload=()=>resolve();im.onerror=()=>resolve();im.src='./art/'+name+(name==='campus'?'.webp':name==='pokenarm-logo'?'.svg':'.png');
  })));
@@ -42,8 +50,25 @@ window.PokenArt=(()=>{
  function mip(ctx,id,face,frame,x,y,w,h,color){
    const direction={down:'frente',up:'espalda',left:'izquierda',right:'derecha'}[face]||face;
    if(!mipIds.includes(id)||!['frente','espalda','izquierda','derecha'].includes(direction)||![1,2,3].includes(frame))return false;
+   const spec=specialtyByColor[(color||'').toLowerCase()];
    const path='mips/'+id+'/'+direction+'_'+frame;
-   if(!images[path]){const im=new Image();images[path]=im;im.src='./art/'+path+'.png';}
+   if(spec&&id.startsWith('mip_')){
+     const atlas='mips-especialidad/'+spec;
+     loadSprite(atlas);
+     const im=get(atlas);
+     if(im){
+       const dirs=['frente','espalda','izquierda','derecha'];
+       const match=/^mip_([1-4])_(masculino|femenino)$/.exec(id);
+       const row=((Number(match[1])-1)*2+(match[2]==='femenino'?1:0))*3+frame-1;
+       const scale=Math.min(w/34,h/50),dw=Math.round(34*scale),dh=Math.round(50*scale);
+       ctx.imageSmoothingEnabled=false;
+       ctx.drawImage(im,dirs.indexOf(direction)*34,row*50,34,50,Math.round(x-dw/2),Math.round(y-dh),dw,dh);
+       return true;
+     }
+     loadSprite(path);
+     return fit(ctx,path,x,y,w,h)||fit(ctx,'mips/'+id+'/'+direction+'_2',x,y,w,h);
+   }
+   loadSprite(path);
    return fit(ctx,path,x,y,w,h,color)||fit(ctx,'mips/'+id+'/'+direction+'_2',x,y,w,h,color);
  }
  function background(ctx,name,w,h){const im=get(name);if(!im)return false;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,0,0,w,h);return true;}

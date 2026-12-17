@@ -1058,5 +1058,103 @@
       "maxHeight": 56,
       "maxColors": 32
     }
+  ],
+  "atlases": [
+    {
+      "file": "mips-especialidad/cirugia.png",
+      "cellWidth": 34,
+      "cellHeight": 50,
+      "columns": 4,
+      "rows": 24,
+      "mips": [
+        "mip_1_masculino",
+        "mip_1_femenino",
+        "mip_2_masculino",
+        "mip_2_femenino",
+        "mip_3_masculino",
+        "mip_3_femenino",
+        "mip_4_masculino",
+        "mip_4_femenino"
+      ],
+      "directions": [
+        "frente",
+        "espalda",
+        "izquierda",
+        "derecha"
+      ],
+      "frames": 3
+    },
+    {
+      "file": "mips-especialidad/ginecologia.png",
+      "cellWidth": 34,
+      "cellHeight": 50,
+      "columns": 4,
+      "rows": 24,
+      "mips": [
+        "mip_1_masculino",
+        "mip_1_femenino",
+        "mip_2_masculino",
+        "mip_2_femenino",
+        "mip_3_masculino",
+        "mip_3_femenino",
+        "mip_4_masculino",
+        "mip_4_femenino"
+      ],
+      "directions": [
+        "frente",
+        "espalda",
+        "izquierda",
+        "derecha"
+      ],
+      "frames": 3
+    },
+    {
+      "file": "mips-especialidad/pediatria.png",
+      "cellWidth": 34,
+      "cellHeight": 50,
+      "columns": 4,
+      "rows": 24,
+      "mips": [
+        "mip_1_masculino",
+        "mip_1_femenino",
+        "mip_2_masculino",
+        "mip_2_femenino",
+        "mip_3_masculino",
+        "mip_3_femenino",
+        "mip_4_masculino",
+        "mip_4_femenino"
+      ],
+      "directions": [
+        "frente",
+        "espalda",
+        "izquierda",
+        "derecha"
+      ],
+      "frames": 3
+    },
+    {
+      "file": "mips-especialidad/medicina_interna.png",
+      "cellWidth": 34,
+      "cellHeight": 50,
+      "columns": 4,
+      "rows": 24,
+      "mips": [
+        "mip_1_masculino",
+        "mip_1_femenino",
+        "mip_2_masculino",
+        "mip_2_femenino",
+        "mip_3_masculino",
+        "mip_3_femenino",
+        "mip_4_masculino",
+        "mip_4_femenino"
+      ],
+      "directions": [
+        "frente",
+        "espalda",
+        "izquierda",
+        "derecha"
+      ],
+      "frames": 3
+    }
   ]
 }

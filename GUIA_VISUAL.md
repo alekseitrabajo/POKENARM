@@ -26,3 +26,9 @@ Los fotogramas activos están en dist/art/staff/. Cada personaje tiene frente, e
 ## Doc Medrano y MIP
 
 Doc Medrano usa lentes, barba de candado y bata de subespecialista con bordados dorados. Los MIP tienen bata y ropa blanca antes de elegir academia. Los MIP 1 a 3 representan compañeros y el MIP 4 es el protagonista. Cada uno tiene variantes masculina y femenina en dist/art/mips/. Las hojas nativas están en assets/mips/.
+
+## MIP con bata de especialidad
+- Los cuatro MIP, en sus variantes masculina y femenina, tienen batas de Cirugía, Ginecología, Pediatría y Medicina Interna.
+- Se conserva la ropa blanca visible, la identidad y las cuatro direcciones de movimiento.
+- Los 384 fotogramas están organizados en cuatro hojas PNG en dist/art/mips-especialidad/. La vista general está en assets/mips_especialidades/vista_general.png.
+- Para regenerarlos, ejecutar python tools/generar_mips_especialidades.py con Pillow instalado.

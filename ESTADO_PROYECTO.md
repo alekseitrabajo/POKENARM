@@ -100,3 +100,9 @@ Prueba de navegador: desafío, lanzamiento, respuesta errónea, avance de tres f
 - Las partidas anteriores conservan su perfil y se reubican en el nuevo campus.
 - Enseñanza y el gimnasio de Ginecología conservan sus funciones. Los otros tres servicios muestran su estado pendiente.
 - Caché PWA v12. Pruebas de rutas, introducción, combate y sprites correctas.
+
+## MIP de especialidades troncales v13
+- Se crearon 32 variantes de los MIP 1 a 4, masculinas y femeninas, con batas de Cirugía, Ginecología, Pediatría y Medicina Interna.
+- Cada variante tiene cuatro direcciones y tres fotogramas, organizados en cuatro hojas PNG. El juego carga el sprite de bata correspondiente a la academia.
+- La vista general está en assets/mips_especialidades/vista_general.png. Se conserva la ropa blanca visible y la identidad de cada MIP.
+- Se verificaron paleta, transparencia, dimensiones, rutas de carga, caché y pruebas de juego.

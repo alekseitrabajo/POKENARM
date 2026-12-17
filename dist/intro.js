@@ -276,4 +276,5 @@ function frame(t){
  if((s===4&&t-lessonTime<900)||(s===10&&walkFrom&&t-walkTime<180)||(s===11&&['arrive','exit','late'].includes(lesson?.phase)&&t-lessonTime<900))draw();
  requestAnimationFrame(frame);
 }
+document.addEventListener('pokenartready',draw);
 requestAnimationFrame(frame);art.ready.then(()=>draw());
